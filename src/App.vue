@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { questions } from './data/questions'
 import {
   calculateProgress,
@@ -34,6 +34,9 @@ const filters = reactive({ type: 'all', difficulty: 'all' })
 const currentIndex = ref(0)
 const wrongOnly = ref(false)
 const orderIds = ref(questions.map(({ id }) => id))
+const questionNumberById = new Map(
+  questions.map(({ id }, index) => [id, index + 1]),
+)
 
 const visibleQuestions = computed(() => {
   let rows = filterQuestions(questions, filters)
@@ -137,6 +140,19 @@ const showAllQuestions = () => {
   filters.type = 'all'
   filters.difficulty = 'all'
 }
+
+const questionNumber = (id) => questionNumberById.get(id)
+
+const jumpToQuestion = async (id) => {
+  filters.type = 'all'
+  filters.difficulty = 'all'
+  wrongOnly.value = false
+  orderIds.value = questions.map(({ id: questionId }) => questionId)
+  await nextTick()
+  currentIndex.value = visibleQuestions.value.findIndex(
+    ({ id: questionId }) => questionId === id,
+  )
+}
 </script>
 
 <template>
@@ -165,7 +181,7 @@ const showAllQuestions = () => {
         </p>
         <div class="hero-facts" aria-label="퀴즈 구성">
           <div>
-            <strong>120문제</strong>
+            <strong>180문제</strong>
             <span>풍부한 연습</span>
           </div>
           <div>
@@ -244,6 +260,34 @@ const showAllQuestions = () => {
             </select>
           </div>
 
+          <details class="filter-card number-card">
+            <summary>
+              <span class="panel-label">문제 번호로 이동</span>
+              <span aria-hidden="true">⌄</span>
+            </summary>
+            <div class="number-grid" aria-label="전체 문제 번호">
+              <button
+                v-for="(question, index) in questions"
+                :key="question.id"
+                type="button"
+                :aria-label="`${index + 1}번 문제로 이동`"
+                :class="{
+                  active: currentQuestion?.id === question.id,
+                  correct: results[question.id] === true,
+                  wrong: results[question.id] === false,
+                }"
+                @click="jumpToQuestion(question.id)"
+              >
+                {{ index + 1 }}
+              </button>
+            </div>
+            <div class="number-legend" aria-hidden="true">
+              <span><i class="current"></i>현재</span>
+              <span><i class="done"></i>정답</span>
+              <span><i class="missed"></i>오답</span>
+            </div>
+          </details>
+
           <div class="side-actions">
             <button type="button" class="utility-button" @click="shuffle">
               <span aria-hidden="true">↝</span>
@@ -272,12 +316,14 @@ const showAllQuestions = () => {
               <span>{{ currentQuestion.topic }}</span>
             </div>
             <span class="question-position">
-              {{ currentIndex + 1 }} / {{ visibleQuestions.length }}
+              {{ questionNumber(currentQuestion.id) }} / {{ questions.length }}
             </span>
           </div>
 
           <div class="question-body">
-            <p class="question-kicker">QUESTION {{ currentQuestion.id.split('-')[1] }}</p>
+            <p class="question-kicker">
+              QUESTION {{ questionNumber(currentQuestion.id) }}
+            </p>
             <h2>{{ currentQuestion.prompt }}</h2>
 
             <pre v-if="currentQuestion.code" class="code-block"><code>{{ currentQuestion.code.trim() }}</code></pre>

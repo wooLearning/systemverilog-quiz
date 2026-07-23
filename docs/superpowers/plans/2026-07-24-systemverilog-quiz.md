@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers-subagent-driven-development (recommended) or superpowers-executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build and publish a polished Korean SystemVerilog practice site with 120 validated questions, immediate grading, explanations, filters, shuffling, and local progress.
+**Goal:** Build and publish a polished Korean SystemVerilog practice site with 180 validated questions, immediate grading, explanations, number navigation, filters, shuffling, and local progress.
 
 **Architecture:** A Vue 3 single-page application keeps question content, pure quiz logic, and browser persistence in separate modules. Vitest covers behavior and question-data integrity, Vite produces the static GitHub Pages bundle, and GitHub Actions deploys it from `main`.
 
@@ -18,7 +18,7 @@
 - `src/main.js`: Vue entry point
 - `src/App.vue`: complete single-page quiz experience
 - `src/styles.css`: Apple-inspired responsive visual system
-- `src/data/questions.js`: 120 reviewed SystemVerilog questions
+- `src/data/questions.js`: 180 reviewed SystemVerilog questions
 - `src/lib/quiz.js`: pure normalization, grading, filtering, shuffle, and progress logic
 - `src/lib/storage.js`: defensive localStorage load/save/reset
 - `src/lib/quiz.test.js`: quiz behavior tests
@@ -133,14 +133,14 @@ import { describe, expect, it } from 'vitest'
 import { questions } from './questions'
 
 describe('question inventory', () => {
-  it('contains exactly 120 questions, 40 per type', () => {
-    expect(questions).toHaveLength(120)
+  it('contains exactly 180 questions, 60 per type', () => {
+    expect(questions).toHaveLength(180)
     for (const type of ['theory', 'code', 'output']) {
-      expect(questions.filter((question) => question.type === type)).toHaveLength(40)
+      expect(questions.filter((question) => question.type === type)).toHaveLength(60)
     }
   })
   it('uses unique ids and complete fields', () => {
-    expect(new Set(questions.map(({ id }) => id)).size).toBe(120)
+    expect(new Set(questions.map(({ id }) => id)).size).toBe(180)
     for (const question of questions) {
       expect(['theory', 'code', 'output']).toContain(question.type)
       expect(['easy', 'medium']).toContain(question.difficulty)
@@ -156,7 +156,7 @@ Run: `npm test -- src/data/questions.test.js`
 
 Expected: FAIL because `src/data/questions.js` does not exist.
 
-- [ ] **Step 3: Add 40 theory, 40 code, and 40 deterministic output questions**
+- [ ] **Step 3: Add 60 theory, 60 code, and 60 deterministic output questions**
 
 Each entry must follow:
 
@@ -177,7 +177,7 @@ Each entry must follow:
 
 Run: `npm test -- src/data/questions.test.js`
 
-Expected: 2 tests pass with 120 unique questions.
+Expected: 2 tests pass with 180 unique questions.
 
 ### Task 4: Defensive browser persistence
 

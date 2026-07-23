@@ -12,18 +12,18 @@ const REQUIRED_FIELDS = [
 ]
 
 describe('question inventory', () => {
-  it('contains exactly 120 questions, 40 per type', () => {
-    expect(questions).toHaveLength(120)
+  it('contains exactly 180 questions, 60 per type', () => {
+    expect(questions).toHaveLength(180)
 
     for (const type of ['theory', 'code', 'output']) {
       expect(questions.filter((question) => question.type === type)).toHaveLength(
-        40,
+        60,
       )
     }
   })
 
   it('uses unique ids and complete fields', () => {
-    expect(new Set(questions.map(({ id }) => id)).size).toBe(120)
+    expect(new Set(questions.map(({ id }) => id)).size).toBe(180)
 
     for (const question of questions) {
       expect(['theory', 'code', 'output']).toContain(question.type)

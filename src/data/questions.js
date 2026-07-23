@@ -391,6 +391,197 @@ const theoryQuestions = [
     answer: 'semaphore',
     explanation: 'Semaphore는 `get`과 `put`으로 키를 획득·반납하여 공유 자원 접근을 제어한다.',
   },
+  {
+    id: 'theory-41',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: '클래스 핸들',
+    prompt: '클래스 변수를 선언했지만 아직 객체를 생성하지 않은 핸들의 기본값은 ____이다.',
+    answer: 'null',
+    explanation: '클래스 변수는 객체 자체가 아니라 핸들이며 `new()` 전에는 `null`을 가진다.',
+  },
+  {
+    id: 'theory-42',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'OOP',
+    prompt: '현재 객체 자신의 속성이나 메서드를 명시적으로 가리키는 키워드는 ____이다.',
+    answer: 'this',
+    explanation: '`this`는 현재 클래스 인스턴스를 가리키며 인수와 멤버 이름이 같을 때 특히 유용하다.',
+  },
+  {
+    id: 'theory-43',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: '상속',
+    prompt: '파생 클래스에서 부모 클래스의 멤버나 생성자를 가리키는 키워드는 ____이다.',
+    answer: 'super',
+    explanation: '`super.new()`는 부모 생성자를 호출하고 `super.method()`는 부모 구현을 선택한다.',
+  },
+  {
+    id: 'theory-44',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Parameterized class',
+    prompt: '클래스의 자료형 또는 값 파라미터 목록은 클래스 이름 뒤의 ____ 구문에 선언한다.',
+    answer: '#(...)',
+    acceptedAnswers: ['#()', '#(parameter ...)'],
+    explanation: '`class Box #(type T = int);`처럼 파라미터화하면 여러 자료형에 같은 클래스를 재사용할 수 있다.',
+  },
+  {
+    id: 'theory-45',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: '객체 복사',
+    prompt: '한 클래스 핸들을 다른 핸들에 대입해 같은 객체를 공유하는 복사를 ____ copy라고 한다.',
+    answer: 'shallow',
+    acceptedAnswers: ['얕은', 'shallow copy'],
+    explanation: '핸들 대입은 새 객체를 만들지 않으므로 두 핸들이 동일 객체를 가리키는 얕은 복사다.',
+  },
+  {
+    id: 'theory-46',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: '동적 캐스팅',
+    prompt: '런타임 형식을 확인하며 안전하게 클래스 핸들을 변환하는 시스템 태스크는 ____이다.',
+    answer: '$cast',
+    acceptedAnswers: ['$cast()'],
+    explanation: '`$cast(destination, source)`는 변환 성공 시 1, 실패 시 0을 반환한다.',
+  },
+  {
+    id: 'theory-47',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Const',
+    prompt: '초기화 뒤 값을 변경하지 못하게 하는 한정자는 ____이다.',
+    answer: 'const',
+    explanation: '`const`는 읽기 전용 의도를 나타내며 객체 핸들과 값에 적용되는 의미를 구분해야 한다.',
+  },
+  {
+    id: 'theory-48',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: '랜덤화 콜백',
+    prompt: '`randomize()`가 제약을 풀기 직전에 자동 호출하는 메서드는 ____이다.',
+    answer: 'pre_randomize',
+    acceptedAnswers: ['pre_randomize()'],
+    explanation: '`pre_randomize()`는 랜덤화 전 설정이나 rand_mode 조정에 사용한다.',
+  },
+  {
+    id: 'theory-49',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: '랜덤화 콜백',
+    prompt: '랜덤화가 성공해 값이 정해진 뒤 자동 호출되는 메서드는 ____이다.',
+    answer: 'post_randomize',
+    acceptedAnswers: ['post_randomize()'],
+    explanation: '`post_randomize()`는 생성된 값을 후처리하거나 파생 필드를 계산할 때 사용한다.',
+  },
+  {
+    id: 'theory-50',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: '랜덤화 제어',
+    prompt: '특정 rand 변수의 랜덤화를 켜거나 끄는 내장 메서드는 ____이다.',
+    answer: 'rand_mode',
+    acceptedAnswers: ['rand_mode()'],
+    explanation: '`variable.rand_mode(0)`은 해당 변수의 랜덤화를 끄고 인수 1은 다시 켠다.',
+  },
+  {
+    id: 'theory-51',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Inline constraint',
+    prompt: '객체의 `randomize()` 호출 지점에 추가 제약을 붙이는 키워드는 ____이다.',
+    answer: 'with',
+    explanation: '`obj.randomize() with { ... };`는 클래스 제약과 함께 적용되는 inline constraint다.',
+  },
+  {
+    id: 'theory-52',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Implication constraint',
+    prompt: '제약식에서 조건이 참일 때만 우변 조건을 적용하는 implication 연산자는 ____이다.',
+    answer: '->',
+    explanation: '`mode == READ -> addr < 16;`은 앞 조건이 참일 때만 주소 제약을 적용한다.',
+  },
+  {
+    id: 'theory-53',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Constraint ordering',
+    prompt: '제약 해의 분포를 조정하기 위해 변수 풀이 순서를 지정하는 구문은 `____ before`이다.',
+    answer: 'solve',
+    acceptedAnswers: ['solve ... before ...'],
+    explanation: '`solve a before b;`는 a를 먼저 선택한 뒤 b를 풀도록 하며 합법 해 집합 자체는 바꾸지 않는다.',
+  },
+  {
+    id: 'theory-54',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Soft constraint',
+    prompt: 'Inline 제약 등 더 강한 제약과 충돌하면 무시될 수 있는 기본 제약 키워드는 ____이다.',
+    answer: 'soft',
+    explanation: '`soft` 제약은 기본 선호값을 주되 더 구체적인 제약이 쉽게 재정의할 수 있게 한다.',
+  },
+  {
+    id: 'theory-55',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: '제약 제어',
+    prompt: '이름 있는 constraint block을 실행 중 켜거나 끄는 메서드는 ____이다.',
+    answer: 'constraint_mode',
+    acceptedAnswers: ['constraint_mode()'],
+    explanation: '`constraint_name.constraint_mode(0)`은 해당 제약을 비활성화한다.',
+  },
+  {
+    id: 'theory-56',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Coverage bins',
+    prompt: 'Coverpoint가 관찰할 값이나 범위를 그룹으로 정의하는 키워드는 ____이다.',
+    answer: 'bins',
+    explanation: '`bins low = {[0:3]};`처럼 bins를 선언해 의미 있는 값 구간별 적중 횟수를 측정한다.',
+  },
+  {
+    id: 'theory-57',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Cross coverage',
+    prompt: '두 개 이상의 coverpoint 조합을 측정하는 커버리지 키워드는 ____이다.',
+    answer: 'cross',
+    explanation: 'Cross coverage는 각 항목을 따로 보지 않고 값 조합이 실제로 발생했는지 확인한다.',
+  },
+  {
+    id: 'theory-58',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Concurrent assertion',
+    prompt: '여러 클럭 사이클에 걸친 동작 규칙을 선언하는 assertion의 핵심 블록 키워드는 ____이다.',
+    answer: 'property',
+    acceptedAnswers: ['property/endproperty'],
+    explanation: 'Concurrent assertion은 보통 `property ... endproperty`로 시간 관계를 정의한 뒤 assert한다.',
+  },
+  {
+    id: 'theory-59',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'SVA sampled function',
+    prompt: '샘플링한 신호가 0에서 1로 상승했는지 검사하는 SVA 함수는 ____이다.',
+    answer: '$rose',
+    acceptedAnswers: ['$rose()'],
+    explanation: '`$rose(signal)`은 이전 샘플과 비교해 현재 샘플에서 상승이 발생했는지 검사한다.',
+  },
+  {
+    id: 'theory-60',
+    type: 'theory',
+    difficulty: 'medium',
+    topic: 'Clocking block',
+    prompt: '테스트벤치의 신호 샘플링·구동 시점과 skew를 묶어 정의하는 블록은 ____이다.',
+    answer: 'clocking block',
+    acceptedAnswers: ['clocking'],
+    explanation: 'Clocking block은 DUT와 테스트벤치 사이의 경합을 줄이고 입력·출력 타이밍을 명확히 한다.',
+  },
 ]
 
 const codeQuestions = [
@@ -946,6 +1137,292 @@ initial begin
 end`,
     answer: 'assert',
     explanation: '`assert (조건) else ...`는 현재 시점에서 조건을 즉시 검사한다.',
+  },
+  {
+    id: 'code-41',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'this',
+    prompt: '생성자 인수와 클래스 멤버를 구분하도록 빈칸을 채우세요.',
+    code: `
+class Packet;
+  int data;
+  function new(int data);
+    ____.data = data;
+  endfunction
+endclass`,
+    answer: 'this',
+    explanation: '`this.data`는 현재 객체의 멤버이고 오른쪽 data는 생성자 인수다.',
+  },
+  {
+    id: 'code-42',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'super',
+    prompt: '파생 클래스 생성자에서 부모 생성자를 호출하도록 빈칸을 채우세요.',
+    code: `
+class Child extends Parent;
+  function new(int value);
+    ____.new(value);
+  endfunction
+endclass`,
+    answer: 'super',
+    explanation: '`super.new(...)`는 부모 클래스의 생성자를 명시적으로 호출한다.',
+  },
+  {
+    id: 'code-43',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Parameterized class',
+    prompt: '자료형 파라미터 T를 받도록 빈칸을 채우세요.',
+    code: `
+class Box ____;
+  T value;
+endclass`,
+    answer: '#(type T = int)',
+    acceptedAnswers: ['#(type T)', '#(type T=int)'],
+    explanation: '클래스 파라미터 목록에서도 `#(...)`를 사용하며 `type`으로 자료형을 받는다.',
+  },
+  {
+    id: 'code-44',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Static member',
+    prompt: '모든 객체가 하나의 count를 공유하도록 한정자를 쓰세요.',
+    code: `
+class Packet;
+  ____ int count = 0;
+endclass`,
+    answer: 'static',
+    explanation: 'Static 클래스 멤버는 인스턴스마다 복제되지 않고 클래스 전체에서 하나를 공유한다.',
+  },
+  {
+    id: 'code-45',
+    type: 'code',
+    difficulty: 'medium',
+    topic: '동적 캐스팅',
+    prompt: 'base 핸들을 Child 핸들로 안전하게 변환하는 시스템 태스크를 쓰세요.',
+    code: `
+Base base;
+Child child;
+if (____(child, base))
+  $display("cast success");`,
+    answer: '$cast',
+    acceptedAnswers: ['$cast()'],
+    explanation: '`$cast(child, base)`는 실제 객체 형식이 호환되는지 런타임에 확인한다.',
+  },
+  {
+    id: 'code-46',
+    type: 'code',
+    difficulty: 'medium',
+    topic: '랜덤화 제어',
+    prompt: 'data 변수의 랜덤화를 끄는 메서드 이름을 쓰세요.',
+    code: `
+Packet p = new();
+initial begin
+  p.data.____(0);
+end`,
+    answer: 'rand_mode',
+    acceptedAnswers: ['rand_mode()'],
+    explanation: '`rand_mode(0)`은 해당 rand/randc 변수의 랜덤화를 비활성화한다.',
+  },
+  {
+    id: 'code-47',
+    type: 'code',
+    difficulty: 'medium',
+    topic: '랜덤화 콜백',
+    prompt: '랜덤화 직전에 자동 실행되는 함수 이름을 쓰세요.',
+    code: `
+class Packet;
+  rand bit [7:0] data;
+  function void ____();
+    data.rand_mode(0);
+  endfunction
+endclass`,
+    answer: 'pre_randomize',
+    explanation: '`pre_randomize()`는 제약 풀이 전에 호출된다.',
+  },
+  {
+    id: 'code-48',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Inline constraint',
+    prompt: '호출 지점에서 addr 값을 추가로 제한하는 키워드를 쓰세요.',
+    code: `
+Packet p = new();
+initial begin
+  p.randomize() ____ { addr == 8'h10; };
+end`,
+    answer: 'with',
+    explanation: '`randomize() with { ... }`는 객체의 기존 제약에 일회성 제약을 추가한다.',
+  },
+  {
+    id: 'code-49',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Implication constraint',
+    prompt: 'read가 참일 때만 addr 범위를 제한하는 연산자를 쓰세요.',
+    code: `
+constraint c_read {
+  read ____ addr inside {[0:15]};
+}`,
+    answer: '->',
+    explanation: 'Implication 제약은 `조건 -> 결과_제약` 형태다.',
+  },
+  {
+    id: 'code-50',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Constraint ordering',
+    prompt: 'mode를 먼저 풀도록 시작 키워드를 쓰세요.',
+    code: `
+constraint c_order {
+  ____ mode before length;
+}`,
+    answer: 'solve',
+    explanation: '`solve mode before length;`는 랜덤 분포에 영향을 주는 풀이 순서를 지정한다.',
+  },
+  {
+    id: 'code-51',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Soft constraint',
+    prompt: '기본값 성격의 제약이 되도록 한정자를 쓰세요.',
+    code: `
+constraint c_default {
+  ____ addr == 8'h00;
+}`,
+    answer: 'soft',
+    explanation: '`soft` 제약은 더 강한 inline 또는 상속 제약과 충돌할 때 양보한다.',
+  },
+  {
+    id: 'code-52',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Coverage bins',
+    prompt: '0~3을 low라는 하나의 bin으로 정의하는 키워드를 쓰세요.',
+    code: `
+covergroup cg;
+  cp: coverpoint mode {
+    ____ low = {[0:3]};
+  }
+endgroup`,
+    answer: 'bins',
+    explanation: '`bins 이름 = 값_집합;`으로 coverpoint의 명시적 bin을 만든다.',
+  },
+  {
+    id: 'code-53',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Cross coverage',
+    prompt: '두 coverpoint의 조합 커버리지를 정의하는 키워드를 쓰세요.',
+    code: `
+covergroup cg;
+  cp_mode: coverpoint mode;
+  cp_len:  coverpoint length;
+  mode_x_len: ____ cp_mode, cp_len;
+endgroup`,
+    answer: 'cross',
+    explanation: '`cross cp_mode, cp_len;`은 두 coverpoint bin의 조합을 측정한다.',
+  },
+  {
+    id: 'code-54',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Concurrent assertion',
+    prompt: '시간 관계를 이름 있는 검증 규칙으로 선언하는 키워드를 쓰세요.',
+    code: `
+____ p_req_ack;
+  @(posedge iClk) iReq |-> ##1 iAck;
+endproperty`,
+    answer: 'property',
+    explanation: 'Concurrent assertion의 규칙은 `property`와 `endproperty` 사이에 기술한다.',
+  },
+  {
+    id: 'code-55',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'SVA implication',
+    prompt: '요청이 참이면 같은 샘플 시점부터 결과를 검사하는 overlapped implication 연산자를 쓰세요.',
+    code: `
+property p_valid_ready;
+  @(posedge iClk) iValid ____ iReady;
+endproperty`,
+    answer: '|->',
+    explanation: '`|->`는 overlapped implication이며 선행식의 종료 시점부터 후행식을 검사한다.',
+  },
+  {
+    id: 'code-56',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Clocking block',
+    prompt: '테스트벤치 신호의 샘플·구동 시점을 묶는 블록 키워드를 쓰세요.',
+    code: `
+____ cb @(posedge iClk);
+  default input #1step output #0;
+  input oReady;
+  output iValid;
+endclocking`,
+    answer: 'clocking',
+    explanation: '`clocking 이름 @(이벤트);`로 시작해 input/output skew를 정의한다.',
+  },
+  {
+    id: 'code-57',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Threads',
+    prompt: '병렬 작업 중 하나가 끝나면 다음 문장으로 진행하도록 종료 키워드를 쓰세요.',
+    code: `
+fork
+  #5 task_a();
+  #9 task_b();
+____`,
+    answer: 'join_any',
+    explanation: '`join_any`는 fork 안의 자식 프로세스 중 하나라도 끝나면 부모가 계속 진행한다.',
+  },
+  {
+    id: 'code-58',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Threads',
+    prompt: '자식 프로세스를 시작만 하고 부모가 즉시 진행하도록 종료 키워드를 쓰세요.',
+    code: `
+fork
+  monitor();
+  drive();
+____
+$display("parent continues");`,
+    answer: 'join_none',
+    explanation: '`join_none`은 자식 완료를 기다리지 않고 부모 프로세스를 즉시 계속한다.',
+  },
+  {
+    id: 'code-59',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'Event',
+    prompt: '이름 있는 이벤트 done을 발생시키는 연산자를 쓰세요.',
+    code: `
+event done;
+initial begin
+  #10 ____ done;
+end`,
+    answer: '->',
+    explanation: '`-> event_name;`은 named event를 trigger한다.',
+  },
+  {
+    id: 'code-60',
+    type: 'code',
+    difficulty: 'medium',
+    topic: 'File I/O',
+    prompt: '텍스트 파일을 쓰기 모드로 열 때 사용하는 시스템 함수를 쓰세요.',
+    code: `
+int fd;
+initial begin
+  fd = ____("result.txt", "w");
+end`,
+    answer: '$fopen',
+    acceptedAnswers: ['$fopen()'],
+    explanation: '`$fopen(path, mode)`은 파일 descriptor를 반환하며 실패 시 0을 반환한다.',
   },
 ]
 
@@ -1620,6 +2097,377 @@ initial begin
 end`,
     answer: '1',
     explanation: 'Semaphore에 키가 하나 있으므로 `try_get(1)`은 즉시 성공해 1을 반환한다.',
+  },
+  {
+    id: 'output-41',
+    type: 'output',
+    difficulty: 'medium',
+    topic: '클래스 핸들',
+    prompt: '10진수로 표시되는 값은?',
+    code: `
+class Packet;
+  int data;
+endclass
+
+initial begin
+  Packet a = new();
+  Packet b = a;
+  a.data = 12;
+  $display("%0d", b.data);
+end`,
+    answer: '12',
+    explanation: '핸들 대입은 객체를 복제하지 않는다. a와 b가 같은 객체를 가리켜 b.data도 12다.',
+  },
+  {
+    id: 'output-42',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Static member',
+    prompt: '10진수로 표시되는 값은?',
+    code: `
+class Packet;
+  static int count = 0;
+  function new();
+    count++;
+  endfunction
+endclass
+
+initial begin
+  Packet a = new();
+  Packet b = new();
+  $display("%0d", Packet::count);
+end`,
+    answer: '2',
+    explanation: 'Static count는 두 객체가 공유하며 생성자가 두 번 실행되어 2가 된다.',
+  },
+  {
+    id: 'output-43',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'this',
+    prompt: '10진수로 표시되는 값은?',
+    code: `
+class Item;
+  int value;
+  function new(int value);
+    this.value = value;
+  endfunction
+endclass
+
+initial begin
+  Item item = new(7);
+  $display("%0d", item.value);
+end`,
+    answer: '7',
+    explanation: '`this.value`에 생성자 인수 7이 저장된다.',
+  },
+  {
+    id: 'output-44',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'super',
+    prompt: '10진수로 표시되는 값은?',
+    code: `
+class Parent;
+  int value;
+  function new(int value);
+    this.value = value;
+  endfunction
+endclass
+
+class Child extends Parent;
+  function new();
+    super.new(5);
+  endfunction
+endclass
+
+initial begin
+  Child c = new();
+  $display("%0d", c.value);
+end`,
+    answer: '5',
+    explanation: 'Child 생성자가 `super.new(5)`를 호출해 상속된 value를 5로 초기화한다.',
+  },
+  {
+    id: 'output-45',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Constrained random',
+    prompt: '`성공 여부 data` 순서로 표시되는 값은?',
+    code: `
+class Packet;
+  rand bit [7:0] data;
+  constraint c_data { data == 7; }
+endclass
+
+initial begin
+  Packet p = new();
+  int ok = p.randomize();
+  $display("%0d %0d", ok, p.data);
+end`,
+    answer: '1 7',
+    acceptedAnswers: ['1, 7', '1,7'],
+    explanation: '모순 없는 제약이므로 randomize()는 1을 반환하고 유일한 합법 값 7이 선택된다.',
+  },
+  {
+    id: 'output-46',
+    type: 'output',
+    difficulty: 'easy',
+    topic: 'break',
+    prompt: '10진수로 표시되는 sum은?',
+    code: `
+int sum = 0;
+initial begin
+  for (int i = 0; i < 5; i++) begin
+    if (i == 3) break;
+    sum += i;
+  end
+  $display("%0d", sum);
+end`,
+    answer: '3',
+    explanation: 'i가 3일 때 반복을 끝내므로 0 + 1 + 2 = 3이다.',
+  },
+  {
+    id: 'output-47',
+    type: 'output',
+    difficulty: 'easy',
+    topic: 'continue',
+    prompt: '10진수로 표시되는 sum은?',
+    code: `
+int sum = 0;
+initial begin
+  for (int i = 1; i <= 3; i++) begin
+    if (i == 2) continue;
+    sum += i;
+  end
+  $display("%0d", sum);
+end`,
+    answer: '4',
+    explanation: 'i=2만 건너뛰므로 1 + 3 = 4다.',
+  },
+  {
+    id: 'output-48',
+    type: 'output',
+    difficulty: 'easy',
+    topic: 'repeat',
+    prompt: '10진수로 표시되는 count는?',
+    code: `
+int count = 0;
+initial begin
+  repeat (3)
+    count++;
+  $display("%0d", count);
+end`,
+    answer: '3',
+    explanation: '`repeat (3)`이 본문을 정확히 세 번 실행한다.',
+  },
+  {
+    id: 'output-49',
+    type: 'output',
+    difficulty: 'easy',
+    topic: 'do-while',
+    prompt: '10진수로 표시되는 count는?',
+    code: `
+int count = 0;
+initial begin
+  do begin
+    count++;
+  end while (1'b0);
+  $display("%0d", count);
+end`,
+    answer: '1',
+    explanation: 'do-while은 조건을 나중에 검사하므로 조건이 거짓이어도 본문을 한 번 실행한다.',
+  },
+  {
+    id: 'output-50',
+    type: 'output',
+    difficulty: 'easy',
+    topic: 'Queue',
+    prompt: '10진수로 표시되는 queue 크기는?',
+    code: `
+int q[$] = '{1, 2, 3};
+initial begin
+  q.delete();
+  $display("%0d", q.size());
+end`,
+    answer: '0',
+    explanation: '인수 없는 `delete()`는 queue의 모든 원소를 제거한다.',
+  },
+  {
+    id: 'output-51',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Array method',
+    prompt: '10진수로 표시되는 값은?',
+    code: `
+int q[$] = '{1, 2, 3};
+initial begin
+  $display("%0d", q.sum());
+end`,
+    answer: '6',
+    explanation: '배열 reduction 메서드 `sum()`은 모든 원소 1, 2, 3을 더해 6을 반환한다.',
+  },
+  {
+    id: 'output-52',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Array ordering',
+    prompt: '정렬 후 첫 번째 원소로 표시되는 값은?',
+    code: `
+int q[$] = '{4, 1, 3};
+initial begin
+  q.sort();
+  $display("%0d", q[0]);
+end`,
+    answer: '1',
+    explanation: '`sort()`의 기본 정렬은 오름차순이므로 첫 원소는 1이다.',
+  },
+  {
+    id: 'output-53',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'fork-join',
+    prompt: '모든 자식이 끝난 뒤 10진수로 표시되는 시각은?',
+    code: `
+timeunit 1ns;
+timeprecision 1ps;
+initial begin
+  fork
+    #3;
+    #5;
+  join
+  $display("%0d", $time);
+end`,
+    answer: '5',
+    explanation: '`join`은 두 자식이 모두 끝날 때까지 기다리므로 더 늦은 #5 시점에 진행한다.',
+  },
+  {
+    id: 'output-54',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'fork-join_any',
+    prompt: '첫 자식이 끝난 뒤 10진수로 표시되는 시각은?',
+    code: `
+timeunit 1ns;
+timeprecision 1ps;
+initial begin
+  fork
+    #3;
+    #5;
+  join_any
+  $display("%0d", $time);
+  disable fork;
+end`,
+    answer: '3',
+    explanation: '`join_any`는 첫 자식이 끝나는 3ns에 부모를 재개한다.',
+  },
+  {
+    id: 'output-55',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'fork-join_none',
+    prompt: '두 번 표시되는 시각을 순서대로 쓰세요.',
+    code: `
+timeunit 1ns;
+timeprecision 1ps;
+initial begin
+  fork
+    #5;
+  join_none
+  $write("%0d ", $time);
+  wait fork;
+  $display("%0d", $time);
+end`,
+    answer: '0 5',
+    acceptedAnswers: ['0, 5', '0,5'],
+    explanation: '`join_none` 직후 부모는 0ns에 진행하고 `wait fork`는 자식이 끝나는 5ns까지 기다린다.',
+  },
+  {
+    id: 'output-56',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Event',
+    prompt: '10진수로 표시되는 flag 값은?',
+    code: `
+event done;
+int flag = 0;
+initial begin
+  fork
+    begin #5 -> done; end
+    begin @done; flag = 1; end
+  join
+  $display("%0d", flag);
+end`,
+    answer: '1',
+    explanation: '두 번째 프로세스가 done 이벤트를 기다리다가 5ns의 trigger를 받고 flag를 1로 바꾼다.',
+  },
+  {
+    id: 'output-57',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Mailbox',
+    prompt: '빈 mailbox에서 try_get이 반환하는 값은?',
+    code: `
+mailbox #(int) box = new();
+int value;
+int success;
+initial begin
+  success = box.try_get(value);
+  $display("%0d", success);
+end`,
+    answer: '0',
+    explanation: 'Mailbox가 비어 있어 nonblocking `try_get`은 실패하고 0을 반환한다.',
+  },
+  {
+    id: 'output-58',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Semaphore',
+    prompt: '10진수로 표시되는 두 번째 키 획득 결과는?',
+    code: `
+semaphore lock = new(1);
+int success;
+initial begin
+  lock.get(1);
+  success = lock.try_get(1);
+  $display("%0d", success);
+end`,
+    answer: '0',
+    explanation: '유일한 키를 이미 get했으므로 추가 키가 없어 `try_get(1)`은 0을 반환한다.',
+  },
+  {
+    id: 'output-59',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Immediate assertion',
+    prompt: '표시되는 문자열은?',
+    code: `
+initial begin
+  assert (2 + 2 == 4)
+    $display("PASS");
+  else
+    $display("FAIL");
+end`,
+    answer: 'PASS',
+    acceptedAnswers: ['pass'],
+    explanation: '조건이 참이므로 assertion의 성공 문장이 실행되어 PASS를 출력한다.',
+  },
+  {
+    id: 'output-60',
+    type: 'output',
+    difficulty: 'medium',
+    topic: 'Scope resolution',
+    prompt: '10진수로 표시되는 값은?',
+    code: `
+package cfg_pkg;
+  parameter int WIDTH = 8;
+endpackage
+
+initial begin
+  $display("%0d", cfg_pkg::WIDTH);
+end`,
+    answer: '8',
+    explanation: 'Scope resolution 연산자 `::`로 cfg_pkg 패키지의 WIDTH 상수에 접근한다.',
   },
 ]
 
