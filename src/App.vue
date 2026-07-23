@@ -72,10 +72,6 @@ const currentCorrect = computed(
   () => currentQuestion.value && results[currentQuestion.value.id] === true,
 )
 
-const progressStyle = computed(() => ({
-  '--progress': `${progress.value.percent}%`,
-}))
-
 watch(
   () => [filters.type, filters.difficulty, wrongOnly.value],
   () => {
@@ -169,69 +165,28 @@ const jumpToQuestion = async (id) => {
     </header>
 
     <main>
-      <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">SYSTEMVERILOG PRACTICE</p>
-        <h1 id="page-title">
-          SystemVerilog,
-          <span>읽고 채우며 익히세요.</span>
-        </h1>
-        <p class="hero-copy">
-          이론부터 코드, 실행 결과까지. 핵심 개념을 짧은 문제로 반복하며
-          확실하게 내 것으로 만드세요.
-        </p>
-        <div class="hero-facts" aria-label="퀴즈 구성">
-          <div>
-            <strong>180문제</strong>
-            <span>풍부한 연습</span>
-          </div>
-          <div>
-            <strong>3가지</strong>
-            <span>문제 유형</span>
-          </div>
-          <div>
-            <strong>즉시</strong>
-            <span>채점과 해설</span>
-          </div>
-        </div>
-      </section>
-
       <section class="workspace" aria-label="퀴즈 풀기">
-        <aside class="control-panel">
-          <div class="progress-card">
-            <div class="progress-heading">
-              <div>
-                <span class="panel-label">나의 진도</span>
-                <strong>{{ progress.percent }}%</strong>
-              </div>
-              <div
-                class="progress-ring"
-                :style="progressStyle"
-                role="img"
-                :aria-label="`전체 진도 ${progress.percent}%`"
-              >
-                <span>{{ progress.answered }}</span>
-              </div>
+        <h1 class="sr-only">SystemVerilog 실전 퀴즈 180문제</h1>
+
+        <section class="study-toolbar" aria-label="학습 도구">
+          <div class="toolbar-summary">
+            <div class="summary-copy">
+              <span class="panel-label">학습 현황</span>
+              <strong>{{ progress.answered }} / {{ questions.length }}</strong>
+              <span>{{ progress.percent }}% 완료</span>
             </div>
             <div class="progress-track" aria-hidden="true">
               <span :style="{ width: `${progress.percent}%` }"></span>
             </div>
-            <div class="progress-stats">
-              <div>
-                <span class="stat-dot correct-dot"></span>
-                <span>정답</span>
-                <strong>{{ progress.correct }}</strong>
-              </div>
-              <div>
-                <span class="stat-dot wrong-dot"></span>
-                <span>오답</span>
-                <strong>{{ progress.answered - progress.correct }}</strong>
-              </div>
+            <div class="summary-score">
+              <span><i class="stat-dot correct-dot"></i>정답 {{ progress.correct }}</span>
+              <span><i class="stat-dot wrong-dot"></i>오답 {{ progress.answered - progress.correct }}</span>
             </div>
           </div>
 
-          <div class="filter-card">
+          <div class="toolbar-type">
             <span class="panel-label">문제 유형</span>
-            <div class="type-list">
+            <div class="type-tabs">
               <button
                 v-for="option in TYPE_OPTIONS"
                 :key="option.value"
@@ -251,7 +206,7 @@ const jumpToQuestion = async (id) => {
             </div>
           </div>
 
-          <div class="filter-card compact-filter">
+          <div class="toolbar-difficulty">
             <label class="panel-label" for="difficulty">난이도</label>
             <select id="difficulty" v-model="filters.difficulty">
               <option value="all">전체 난이도</option>
@@ -260,7 +215,24 @@ const jumpToQuestion = async (id) => {
             </select>
           </div>
 
-          <details class="filter-card number-card">
+          <div class="toolbar-actions">
+            <button type="button" class="toolbar-button" @click="shuffle">
+              문제 섞기
+            </button>
+            <button
+              type="button"
+              class="toolbar-button"
+              :class="{ active: wrongOnly }"
+              @click="wrongOnly = !wrongOnly"
+            >
+              오답만
+            </button>
+            <button type="button" class="toolbar-button reset" @click="clearProgress">
+              초기화
+            </button>
+          </div>
+
+          <details class="number-card">
             <summary>
               <span class="panel-label">문제 번호로 이동</span>
               <span aria-hidden="true">⌄</span>
@@ -287,26 +259,7 @@ const jumpToQuestion = async (id) => {
               <span><i class="missed"></i>오답</span>
             </div>
           </details>
-
-          <div class="side-actions">
-            <button type="button" class="utility-button" @click="shuffle">
-              <span aria-hidden="true">↝</span>
-              문제 섞기
-            </button>
-            <button
-              type="button"
-              class="utility-button"
-              :class="{ active: wrongOnly }"
-              @click="wrongOnly = !wrongOnly"
-            >
-              <span aria-hidden="true">↺</span>
-              오답만 풀기
-            </button>
-            <button type="button" class="reset-button" @click="clearProgress">
-              진도 초기화
-            </button>
-          </div>
-        </aside>
+        </section>
 
         <section v-if="currentQuestion" class="question-card">
           <div class="question-topline">

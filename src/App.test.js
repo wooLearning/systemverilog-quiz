@@ -10,10 +10,12 @@ describe('quiz app', () => {
     localStorage.clear()
   })
 
-  it('introduces the quiz and full question count', () => {
+  it('opens directly on the compact quiz workspace', () => {
     const wrapper = mount(App)
 
-    expect(wrapper.get('h1').text()).toContain('SystemVerilog')
+    expect(wrapper.find('.hero').exists()).toBe(false)
+    expect(wrapper.get('.study-toolbar').exists()).toBe(true)
+    expect(wrapper.get('.question-card').exists()).toBe(true)
     expect(wrapper.text()).toContain('180문제')
   })
 
